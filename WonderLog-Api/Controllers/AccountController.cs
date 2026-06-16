@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using Mapster;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WonderLog.Application;
 
@@ -56,6 +57,20 @@ namespace WonderLog_Api.Controllers
 
             return Ok(res);
         }
+
+        [HttpPost("registration")]
+        public async Task<IActionResult> Registration([FromBody] RegistrationDto dto)
+        {
+            var command = dto.Adapt<RegistrationCommand>();
+            var result = await mediator.Send(command);
+
+            if (!result)
+                return BadRequest("Korisnik sa ovim emailom vec postoji.");
+
+            return Ok(new { IsSuccess = true });
+        }
+
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {

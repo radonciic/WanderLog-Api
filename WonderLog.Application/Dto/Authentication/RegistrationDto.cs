@@ -22,14 +22,7 @@ namespace WonderLog.Application.Dto
         public string ConfirmPassword { get; set; } = null!;
         public string? FirstName { get; set; }
         public string? LastName { get; set; }
-        public string? Sex { get; set; }
-        public DateTime? DateOfBirth { get; set; } 
-        public string? MobileNumber { get; set; }
-        public string? Country { get; set; }
-        public string? City { get; set; }
-        public string? Address { get; set; }
-        public string? PostalCode { get; set; }
-        public Guid? CompanyId { get; set; }
+       
 
     }
 }
