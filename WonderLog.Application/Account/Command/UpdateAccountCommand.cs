@@ -12,19 +12,25 @@ namespace WonderLog.Application
     public class UpdateAccountCommand : IRequest<bool>
     {
         public Guid Id { get; set; }
-        public string? Avatar { get; set; }
-        public string? First { get; set; }
+        
+        public string? FirstName { get; set; }
         public string? LastName { get; set;  }  
         public string? Biography { get; set; }
-   
+        public string Email { get; set; } = null!;
+
     }
 
     public class UpdateAccountCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<UpdateAccountCommand, bool>
     {
         public async Task<bool> Handle(UpdateAccountCommand request, CancellationToken cancellationToken)
         {
-            var item = request.Adapt<Account>();
-            await unitOfWork.Accounts.UpdateAccountAsync(item);
+            var getAcc =await  unitOfWork.Accounts.GetAccountByIdAsync(request.Id);
+            getAcc.Email = request.Email;
+            getAcc.FirstName = request.FirstName;
+            getAcc.Biography = request.Biography;
+            getAcc.LastName = request.LastName;
+            
+            await unitOfWork.Accounts.UpdateAccountAsync(getAcc);
             return true;
         }
     }

@@ -46,6 +46,7 @@ builder.Services.AddSingleton<IDestinationRepository, DestinationRepository>();
 builder.Services.AddSingleton<IItineraryItemsRepository, ItineraryItemsRepository>();
 builder.Services.AddSingleton<IDailyEntryRepository, DailyEntryRepository>();
 builder.Services.AddSingleton<IExpensesRepository, ExpensesRepository>();
+builder.Services.AddSingleton<ILikeRepository, LikeRepository>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IMailService, MailService>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();

@@ -25,6 +25,7 @@ namespace WonderLog.Domain
         [BsonRepresentation(BsonType.String)]
         public Guid AccountId { get; set; }
         public Account Account { get; set; } 
+        
 
     }
 }

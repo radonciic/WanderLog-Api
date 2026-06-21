@@ -39,5 +39,8 @@ namespace WonderLog.Persistance
 
         public IMongoCollection<Expenses> Expenses =>
         _database.GetCollection<Expenses>("Expenses");
+
+        public IMongoCollection<Like> Likes =>
+        _database.GetCollection<Like>("Likes");
     }
 }

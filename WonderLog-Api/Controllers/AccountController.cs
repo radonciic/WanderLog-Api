@@ -50,6 +50,7 @@ namespace WonderLog_Api.Controllers
             await mediator.Send(account);
             return Ok(account);
         }
+
         [HttpPost("auth")]
         public async Task<IActionResult> Login([FromBody] LoginQuery login, CancellationToken cancellationToken)
         {

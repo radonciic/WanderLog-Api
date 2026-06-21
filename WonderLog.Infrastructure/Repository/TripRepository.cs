@@ -24,9 +24,7 @@ namespace WonderLog.Infrastructure
 
         public async Task<List<Trip>> GetAllTripsByAccountIdAsync(Guid id)
         {
-            // Use Trip instead of List<Trip> in Builders<T>
-            var filter = Builders<Trip>.Filter.Eq("_id", id);
-
+            var filter = Builders<Trip>.Filter.Eq(t => t.AccountId, id);
             return await _collection.Find(filter).ToListAsync();
         }
 

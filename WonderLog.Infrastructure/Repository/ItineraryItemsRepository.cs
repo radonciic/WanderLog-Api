@@ -82,5 +82,11 @@ namespace WonderLog.Infrastructure
             return await _collection.Find(Builders<ItineraryItems>.Filter.Eq("_id", Id.ToString())).FirstOrDefaultAsync();
 
         }
+        public async Task<List<ItineraryItems>> GetItineraryItemsByDestinationIdsAsync(List<Guid> destinationIds)
+        {
+            var idsAsString = destinationIds.Select(id => id.ToString()).ToList();
+            var filter = Builders<ItineraryItems>.Filter.In("DestinationId", idsAsString);
+            return await _collection.Find(filter).ToListAsync();
+        }
     }
 }

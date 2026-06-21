@@ -16,6 +16,7 @@ namespace WonderLog.Domain
         IItineraryItemsRepository ItineraryItems { get; }
         IDailyEntryRepository DailyEntries { get; }
         IExpensesRepository Expenses { get; }   
+        ILikeRepository Likes { get; }
 
 
         Task CommitAsync();

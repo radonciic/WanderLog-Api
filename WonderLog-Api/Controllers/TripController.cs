@@ -44,6 +44,12 @@ namespace WonderLog_Api.Controllers
             return Ok(await mediator.Send(new TripQuery()));
 
         }
+        [HttpGet("feed")]
+        public async Task<IActionResult> GetFeed()
+        {
+            return Ok(await mediator.Send(new TripFeedQuery()));
+
+        }
         [HttpGet("by/account/{accountId}")]
         public async Task<IActionResult> GetByAccountId(Guid accountId)
         {

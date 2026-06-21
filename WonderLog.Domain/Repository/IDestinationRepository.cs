@@ -11,6 +11,8 @@ namespace WonderLog.Domain
     public interface IDestinationRepository
     {
         Task<List<Destination>> GetAllDestinationsAsync();
+        Task<List<Destination>> GetAllDestinationsByAccountIdAsync(Guid accountId);
+        Task<List<Destination>> GetDestinationsByTripIdsAsync(List<Guid> tripIds);
         Task<List<Destination>> GetDestinationsByTripId(Guid tripId);
         Task<Destination> GetDestinationByIdAsync(Guid id);
         Task CreateDestinationAsync(Destination destination);

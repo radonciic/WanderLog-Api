@@ -7,9 +7,10 @@ using System.Threading.Tasks;
 namespace WonderLog.Domain
 {
     public interface IAccountRepository
-    {    
-       Task<Account> GetAccountByIdAsync(Guid id);
-       Task<Account> GetAccountByEmailAsync(string email);
+    {
+        Task<Account> GetAccountByIdAsync(Guid id);
+        Task<List<Account>> GetAccountsByIdsAsync(List<Guid> ids);
+        Task<Account> GetAccountByEmailAsync(string email);
        Task<Account> Login(string email,string password);
        Task<List<Account>> GetAllAccountsAsync();
        Task CreateAccountAsync(Account account);

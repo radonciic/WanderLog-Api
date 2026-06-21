@@ -52,5 +52,14 @@ namespace WonderLog.Infrastructure
         {
             await DeleteAsync(id.ToString());
         }
+
+       
+        public async Task<List<Account>> GetAccountsByIdsAsync(List<Guid> ids)
+        {
+            var idsAsString = ids.Select(id => id.ToString()).ToList();
+            var filter = Builders<Account>.Filter.In("_id", idsAsString);
+            return await _collection.Find(filter).ToListAsync();
+        }
+    
     }
 }

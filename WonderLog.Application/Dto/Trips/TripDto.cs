@@ -10,6 +10,7 @@ namespace WonderLog.Application.Dto
     {
         public Guid Id { get; set; }
         public Guid AccountId { get; set; }
+        public string? AccountEmail { get; set; }
         public string? Title { get; set; }
         public string? Category { get; set; }
         public string? Currency { get; set; }
@@ -22,5 +23,6 @@ namespace WonderLog.Application.Dto
         public DateTime? EndDate { get; set; }
       //  public DateTime? CreatedAt { get; set; }
       //  public DateTime? UpdatedAt { get; set; }
+     
     }
 }

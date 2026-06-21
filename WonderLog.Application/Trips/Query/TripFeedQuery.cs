@@ -1,0 +1,53 @@
+﻿using Mapster;
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using WonderLog.Application.Dto;
+using WonderLog.Application.Dto.Trips;
+using WonderLog.Domain;
+
+namespace WonderLog.Application.Trips.Query
+{
+    public class TripFeedQuery : IRequest<List<TripFeedDto>> { }
+
+    public class TripFeedQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<TripFeedQuery, List<TripFeedDto>>
+    {
+        public async Task<List<TripFeedDto>> Handle(TripFeedQuery request, CancellationToken ct)
+        {
+            var trips = await unitOfWork.Trips.GetAllTripsAsync();
+            var tripIds = trips.Select(t => t.Id).ToList();
+            var accountIds = trips.Select(t => t.AccountId).Distinct().ToList();
+
+            var accounts = await unitOfWork.Accounts.GetAccountsByIdsAsync(accountIds);
+            var accountMap = accounts.ToDictionary(a => a.Id);
+
+            var destinations = await unitOfWork.Destinations.GetDestinationsByTripIdsAsync(tripIds);
+            var destinationIds = destinations.Select(d => d.Id).ToList();
+
+            var itineraryItems = await unitOfWork.ItineraryItems.GetItineraryItemsByDestinationIdsAsync(destinationIds);
+            var itineraryByDestination = itineraryItems
+                .GroupBy(i => i.DestinationId)
+                .ToDictionary(g => g.Key, g => g.Select(i => i.Adapt<ItineraryDto>()).ToList());
+
+            var destinationsByTrip = destinations
+                .GroupBy(d => d.TripId)
+                .ToDictionary(g => g.Key, g => g.Select(d =>
+                {
+                    var dDto = d.Adapt<DestinationDto>();
+                    dDto.ItineraryItems = itineraryByDestination.TryGetValue(d.Id, out var items) ? items : new();
+                    return dDto;
+                }).OrderBy(d => d.Order).ToList());
+
+            return trips.Select(t =>
+            {
+                var dto = t.Adapt<TripFeedDto>();
+                dto.AccountEmail = accountMap.TryGetValue(t.AccountId, out var acc) ? acc.Email : null;
+                dto.Destinations = destinationsByTrip.TryGetValue(t.Id, out var dests) ? dests : new();
+                return dto;
+            }).ToList();
+        }
+    }
+}

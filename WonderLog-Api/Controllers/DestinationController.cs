@@ -55,6 +55,14 @@ namespace WonderLog_Api.Controllers
             return Ok(await mediator.Send(new DestinationByTripIdQuery { TripId = tripId }));
         }
         [HttpPut("{id}")]
+
+        [HttpGet("by/accountId/{accountId}")]
+        public async Task<IActionResult> GetByAccountId(Guid accountId)
+        {
+            return Ok(await mediator.Send(new DestinationByAccountIdQuery { Id = accountId }));
+        }
+
+
         public async Task<IActionResult> Put(Guid id, [FromBody] DestinationCreateOrUpdateDto destination)
         {
             var command = destination.Adapt<UpdateDestinationCommand>();
