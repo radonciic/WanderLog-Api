@@ -11,6 +11,7 @@ namespace WonderLog.Domain
         Task<Like> GetLikeByIdAsync(Guid id);
         Task<List<Like>> GetAllLikesAsync();
         Task<List<Like>> GetAllLikesByTripIdAsync(Guid tripId);
+        Task<List<Like>> GetAllLikesByTripIdsAsync(List<Guid> tripIds);
         Task<List<Like>> GetAllLikesByAccountIdAsync(Guid accountId);
         Task<Like?> GetLikeByAccountAndTripAsync(Guid accountId, Guid tripId);
         Task<bool> HasAccountLikedTripAsync(Guid accountId, Guid tripId);

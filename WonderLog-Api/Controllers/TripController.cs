@@ -38,6 +38,7 @@ namespace WonderLog_Api.Controllers
             await mediator.Send(trip.Adapt<CreateTripCommand>());
             return Created();
         }
+
         [HttpGet]
         public async Task<IActionResult> Get()
         {

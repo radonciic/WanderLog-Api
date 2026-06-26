@@ -10,7 +10,7 @@ using WonderLog.Domain;
 
 namespace WonderLog.Application
 {
-    public class CreateItineraryItemsCommand:IRequest<bool>
+    public class CreateItineraryItemsCommand : IRequest<bool>
     {
         public Guid Id { get; set; }
         public Destination? Destination { get; set; }
@@ -22,11 +22,11 @@ namespace WonderLog.Application
         public DateTime? EndDate { get; set; }
         public int? DurationTime { get; set; } // da se razjasni
         public decimal? EstimatedCost { get; set; }
-        
+
         public string? Notes { get; set; }
         public string? Url { get; set; }
         public int? ReservationNum { get; set; }
-
+    }
 
         public class CreateItineraryItemsCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CreateItineraryItemsCommand, bool>
         {
@@ -40,4 +40,4 @@ namespace WonderLog.Application
 
         }
     }
-}
+

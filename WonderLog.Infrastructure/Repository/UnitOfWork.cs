@@ -14,6 +14,9 @@ namespace WonderLog.Infrastructure
         public IDailyEntryRepository DailyEntries { get; }
         public IExpensesRepository Expenses { get; }
         public ILikeRepository Likes { get; }
+        public ICommentRepository Comments { get; }
+        public IReportRepository Reports { get; }
+
 
         public UnitOfWork(
             WonderLogDbContext context,
@@ -23,7 +26,9 @@ namespace WonderLog.Infrastructure
             IItineraryItemsRepository itineraryItemsRepository,
             IDailyEntryRepository dailyEntryRepository,
             IExpensesRepository expensesRepository,
-            ILikeRepository likeRepository)
+            ILikeRepository likeRepository,
+            ICommentRepository commentRepository,
+            IReportRepository reportRepository) 
         {
             _context = context;
             Accounts = accountRepository;
@@ -33,6 +38,8 @@ namespace WonderLog.Infrastructure
             DailyEntries = dailyEntryRepository;
             Expenses = expensesRepository;  
             Likes = likeRepository;
+            Comments = commentRepository;   
+            Reports = reportRepository;
         }
 
         public async Task CommitAsync()

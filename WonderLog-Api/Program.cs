@@ -1,3 +1,4 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -5,6 +6,7 @@ using System;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Text;
+using WonderLog.Application;
 using WonderLog.Application.Dto;
 using WonderLog.Application.Services.Implementation;
 using WonderLog.Application.Services.Interfaces;
@@ -12,6 +14,7 @@ using WonderLog.Domain;
 using WonderLog.Infrastructure;
 using WonderLog.Infrastructure.Settings;
 using WonderLog.Persistance;
+using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,8 +41,11 @@ var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSetting
     ?? throw new InvalidOperationException("JwtSettings nije konfigurisan.");
 var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
 
+
+ //repozitorijumi 
 builder.Services.AddScoped(typeof(IRepositoryBase<>), typeof(RepositoryBase<>));
 builder.Services.AddSingleton<WonderLogDbContext>();
+
 builder.Services.AddSingleton<IAccountRepository, AccountRepository>();
 builder.Services.AddSingleton<ITripRepository, TripRepository>();
 builder.Services.AddSingleton<IDestinationRepository, DestinationRepository>();
@@ -47,14 +53,23 @@ builder.Services.AddSingleton<IItineraryItemsRepository, ItineraryItemsRepositor
 builder.Services.AddSingleton<IDailyEntryRepository, DailyEntryRepository>();
 builder.Services.AddSingleton<IExpensesRepository, ExpensesRepository>();
 builder.Services.AddSingleton<ILikeRepository, LikeRepository>();
+builder.Services.AddSingleton<ICommentRepository, CommentRepository>();
+builder.Services.AddHttpClient<IGeocodingService, NominatimGeocodingService>();
+builder.Services.AddSingleton<IReportRepository, ReportRepository>();
+
+
+//servisi
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IMailService, MailService>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssemblies(
         typeof(WonderLog.Application.AssemblyReference).Assembly
-    )
+    ).AddOpenBehavior(typeof(ValidationBehavior<,>))
 );
+
+builder.Services.AddValidatorsFromAssemblyContaining<CreateTripCommandValidator>();
+//builder.Services.AddFluentValidationAutoValidation();
 
 builder.Services.AddAuthentication(options =>
 {

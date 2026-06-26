@@ -1,24 +1,22 @@
-﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Mapster;
+using MediatR;
+using WonderLog.Application.Dto;
 using WonderLog.Domain;
 
-namespace WonderLog.Application.Trips.Query
+namespace WonderLog.Application
 {
-    public class DestinationByAccountIdQuery : IRequest<List<Destination>>
+    public class DestinationByAccountIdQuery : IRequest<List<DestinationDto>>
     {
         public Guid Id { get; set; }
     }
-    public class DestinationByAccountIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<DestinationByAccountIdQuery, List<Destination>>
+
+    public class DestinationByAccountIdQueryHandler(IUnitOfWork unitOfWork)
+        : IRequestHandler<DestinationByAccountIdQuery, List<DestinationDto>>
     {
-        public Task<List<Destination>> Handle(DestinationByAccountIdQuery request, CancellationToken cancellationToken)
+        public async Task<List<DestinationDto>> Handle(DestinationByAccountIdQuery request, CancellationToken cancellationToken)
         {
-            return unitOfWork.Destinations.GetAllDestinationsByAccountIdAsync(request.Id);
+            var destinations = await unitOfWork.Destinations.GetAllDestinationsByAccountIdAsync(request.Id);
+            return destinations.Adapt<List<DestinationDto>>();
         }
-
-
     }
 }

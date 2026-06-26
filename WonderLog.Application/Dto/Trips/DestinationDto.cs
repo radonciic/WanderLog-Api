@@ -19,5 +19,7 @@ namespace WonderLog.Application.Dto
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public List<ItineraryDto>? ItineraryItems { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
     }
 }

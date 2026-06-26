@@ -1,10 +1,5 @@
 ﻿using Microsoft.Extensions.Options;
 using MongoDB.Driver;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using WonderLog.Domain;
 using WonderLog.Infrastructure.Settings;
 
@@ -66,5 +61,13 @@ namespace WonderLog.Infrastructure
         {
             await DeleteAsync(likeId.ToString());
         }
+
+      
+        public async Task<List<Like>> GetAllLikesByTripIdsAsync(List<Guid> tripIds)
+        {
+            var filter = Builders<Like>.Filter.In(l => l.TripId, tripIds);
+            return await _collection.Find(filter).ToListAsync();
+        }
+
     }
 }

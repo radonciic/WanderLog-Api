@@ -15,5 +15,6 @@ namespace WonderLog.Application.Dto.Trips
         public string? Currency { get; set; }
         public List<DestinationDto>? Destinations { get; set; }
         public List<LikeDto>? Likes { get; set; }
+        public List<CommentDto>? Comments { get; set; }
     }
 }

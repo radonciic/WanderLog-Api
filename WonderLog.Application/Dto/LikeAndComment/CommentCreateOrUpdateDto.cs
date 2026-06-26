@@ -6,7 +6,12 @@ using System.Threading.Tasks;
 
 namespace WonderLog.Application
 {
-    internal class CommentCreateOrUpdateDto
+    public class CommentCreateOrUpdateDto
     {
+        public Guid Id { get; set; }
+        public Guid AccountId { get; set; }
+        public Guid? TripId { get; set; }
+        public DateTime? CreatedAt { get; set; } = DateTime.Now;
+        public string? CommentText { get; set; }
     }
 }

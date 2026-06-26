@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 using WonderLog.Application.Dto;
 using WonderLog.Application.Dto.Trips;
 using WonderLog.Domain;
-
 namespace WonderLog.Application.Trips.Query
 {
-    public class TripFeedQuery : IRequest<List<TripFeedDto>> { }
-
+    public class TripFeedQuery : IRequest<List<TripFeedDto>> {
+    
+    }
     public class TripFeedQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<TripFeedQuery, List<TripFeedDto>>
     {
         public async Task<List<TripFeedDto>> Handle(TripFeedQuery request, CancellationToken ct)
@@ -20,18 +20,14 @@ namespace WonderLog.Application.Trips.Query
             var trips = await unitOfWork.Trips.GetAllTripsAsync();
             var tripIds = trips.Select(t => t.Id).ToList();
             var accountIds = trips.Select(t => t.AccountId).Distinct().ToList();
-
             var accounts = await unitOfWork.Accounts.GetAccountsByIdsAsync(accountIds);
             var accountMap = accounts.ToDictionary(a => a.Id);
-
             var destinations = await unitOfWork.Destinations.GetDestinationsByTripIdsAsync(tripIds);
             var destinationIds = destinations.Select(d => d.Id).ToList();
-
             var itineraryItems = await unitOfWork.ItineraryItems.GetItineraryItemsByDestinationIdsAsync(destinationIds);
             var itineraryByDestination = itineraryItems
                 .GroupBy(i => i.DestinationId)
                 .ToDictionary(g => g.Key, g => g.Select(i => i.Adapt<ItineraryDto>()).ToList());
-
             var destinationsByTrip = destinations
                 .GroupBy(d => d.TripId)
                 .ToDictionary(g => g.Key, g => g.Select(d =>
@@ -41,11 +37,23 @@ namespace WonderLog.Application.Trips.Query
                     return dDto;
                 }).OrderBy(d => d.Order).ToList());
 
+            var likes = await unitOfWork.Likes.GetAllLikesByTripIdsAsync(tripIds);
+            var likesByTrip = likes
+                .GroupBy(l => l.TripId)
+                .ToDictionary(g => g.Key, g => g.Select(l => l.Adapt<LikeDto>()).ToList());
+
+            var comments = await unitOfWork.Comments.GetAllCommentsByTripIdsAsync(tripIds);
+            var commentsByTrip = comments
+                .GroupBy(c => c.TripId)
+                .ToDictionary(g => g.Key, g => g.Select(c => c.Adapt<CommentDto>()).ToList());
+
             return trips.Select(t =>
             {
                 var dto = t.Adapt<TripFeedDto>();
                 dto.AccountEmail = accountMap.TryGetValue(t.AccountId, out var acc) ? acc.Email : null;
                 dto.Destinations = destinationsByTrip.TryGetValue(t.Id, out var dests) ? dests : new();
+                dto.Likes = likesByTrip.TryGetValue(t.Id, out var lks) ? lks : new();
+                dto.Comments = commentsByTrip.TryGetValue(t.Id, out var cmts) ? cmts : new();
                 return dto;
             }).ToList();
         }

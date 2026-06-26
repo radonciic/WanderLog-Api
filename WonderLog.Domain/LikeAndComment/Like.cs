@@ -13,14 +13,15 @@ namespace WonderLog.Domain
         [BsonId]
         [BsonRepresentation(BsonType.String)]
         public Guid Id { get; set; }
-       
+
         [BsonRepresentation(BsonType.String)]
         public Guid AccountId { get; set; }
         public Account? LikedBy { get; set; }
-        
+
         [BsonRepresentation(BsonType.String)]
-        public Guid? TripId { get; set; }
+        public Guid TripId { get; set; }
         public Trip? TripPost { get; set; }
-        public DateTime? CreatedAt { get; set; } = DateTime.Now;
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
 }
