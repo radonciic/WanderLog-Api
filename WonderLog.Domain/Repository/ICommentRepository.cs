@@ -13,6 +13,7 @@ namespace WonderLog.Domain
         Task<List<Comment>> GetAllCommentsByTripIdAsync(Guid tripId);
         Task<List<Comment>> GetAllCommentsByTripIdsAsync(List<Guid> tripIds);
         Task<List<Comment>> GetAllCommentsByAccountIdAsync(Guid accountId);
+        Task<List<Comment>> GetCommentsByIdsAsync(List<Guid> ids);
         Task<int> GetCommentCountByTripIdAsync(Guid tripId);
         Task CreateCommentAsync(Comment comment);
         Task UpdateCommentAsync(Comment comment);

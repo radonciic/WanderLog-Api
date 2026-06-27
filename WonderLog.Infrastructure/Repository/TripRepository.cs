@@ -49,5 +49,11 @@ namespace WonderLog.Infrastructure
         {
             await DeleteAsync(id.ToString());
         }
+
+        public async Task<List<Trip>> GetTripsByIdsAsync(List<Guid> ids)
+        {
+            var filter = Builders<Trip>.Filter.In(t => t.Id, ids);
+            return await _collection.Find(filter).ToListAsync();
+        }
     }
 }

@@ -61,5 +61,11 @@ namespace WonderLog.Infrastructure
         {
             await DeleteAsync(commentId.ToString());
         }
+
+        public async Task<List<Comment>> GetCommentsByIdsAsync(List<Guid> ids)
+        {
+            var filter = Builders<Comment>.Filter.In(c => c.Id, ids);
+            return await _collection.Find(filter).ToListAsync();
+        }
     }
 }

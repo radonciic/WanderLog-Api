@@ -11,6 +11,7 @@ namespace WonderLog.Domain
     {
         Task<Trip> GetTripByIdAsync(Guid id);
         Task<List<Trip>> GetAllTripsAsync();
+        Task<List<Trip>> GetTripsByIdsAsync(List<Guid> ids);
         Task<List<Trip>> GetAllTripsByAccountIdAsync(Guid id);
         Task CreateTripAsync(Trip trip);
         Task UpdateTripAsync(Trip trip);

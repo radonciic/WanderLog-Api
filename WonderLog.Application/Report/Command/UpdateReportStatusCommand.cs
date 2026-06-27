@@ -1,27 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using MediatR;
+﻿using MediatR;
 using WonderLog.Domain;
 
 namespace WonderLog.Application
 {
     public class UpdateReportStatusCommand : IRequest<bool>
     {
-        public required Guid ReportId { get; set; }
-        public required ReportStatus NewStatus { get; set; }
+        public required Guid Id { get; set; }
+        public required string Status { get; set; }
     }
 
     public class UpdateReportStatusCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<UpdateReportStatusCommand, bool>
     {
         public async Task<bool> Handle(UpdateReportStatusCommand request, CancellationToken cancellationToken)
         {
-            if (request.NewStatus == ReportStatus.Removed)
+            if (!Enum.TryParse<ReportStatus>(request.Status, ignoreCase: true, out var newStatus))
+                return false;
+
+            if (newStatus == ReportStatus.Removed)
             {
-                var report = await unitOfWork.Reports.GetReportByIdAsync(request.ReportId);
+                var report = await unitOfWork.Reports.GetReportByIdAsync(request.Id);
                 if (report is null)
                     return false;
 
@@ -31,7 +28,7 @@ namespace WonderLog.Application
                     await unitOfWork.Comments.DeleteCommentAsync(report.ContentId);
             }
 
-            await unitOfWork.Reports.UpdateReportStatusAsync(request.ReportId, request.NewStatus);
+            await unitOfWork.Reports.UpdateReportStatusAsync(request.Id, newStatus);
             return true;
         }
     }

@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace WonderLog.Application
 {
-    internal class GetAllReportsQuery
+    public enum ReportedContentTypeDto
     {
+        Trip,
+        Comment
     }
 }
