@@ -105,7 +105,11 @@ builder.Services.AddAuthentication(options =>
         }
     };
 });
-
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.LicenseKey = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ikx1Y2t5UGVubnlTb2Z0d2FyZUxpY2Vuc2VLZXkvYmJiMTNhY2I1OTkwNGQ4OWI0Y2IxYzg1ZjA4OGNjZjkiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2x1Y2t5cGVubnlzb2Z0d2FyZS5jb20iLCJhdWQiOiJMdWNreVBlbm55U29mdHdhcmUiLCJleHAiOiIxODE0MDU0NDAwIiwiaWF0IjoiMTc4MjU5MDAwMyIsImFjY291bnRfaWQiOiIwMTlmMGFhNDcxMWM3NjQxYTIyNDlkNTcwZjRjNDgwZSIsImN1c3RvbWVyX2lkIjoiY3RtXzAxa3c1YTlwYmsxOXphd2twcmRiczIyNjI4Iiwic3ViX2lkIjoiLSIsImVkaXRpb24iOiIwIiwidHlwZSI6IjIifQ.R9PXIQXjGwkP0QOhqW0RzZ8ca49w8liLx1XhmgKmBUrc_hfvIQPX0rxLkJhqWIqR-LfxQATNs49dvII4fPgMiboRl-ahpTuIL4HpFZG-deVC-PNeV7fDXicjhKTAs9OCufkOMkBt8Yd_30DuBB2I149M8U2-xaUMpdSeQCHrJdS2NVg9PbiX9q6EAOYdPeK3GIRS1OCM4fOjRuYWO1BYTJqSmNd3X5x24LLEuwaMvuSUaOFRTo2aqr8o37fI9VCJqRB79Q1qPgTGD39QxZr9o_-d2OvGaI-ENVQ11ncrxAnP4ic4WyIOasfkNNUzrQ68wTAOYDCfzNOalI5mD-1YlA";
+    cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+});
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
