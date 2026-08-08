@@ -16,6 +16,7 @@ namespace WonderLog.Infrastructure
         public ILikeRepository Likes { get; }
         public ICommentRepository Comments { get; }
         public IReportRepository Reports { get; }
+        public IExchangeRateCacheRepository ExchangeRateCache { get; }
 
 
         public UnitOfWork(
@@ -28,7 +29,8 @@ namespace WonderLog.Infrastructure
             IExpensesRepository expensesRepository,
             ILikeRepository likeRepository,
             ICommentRepository commentRepository,
-            IReportRepository reportRepository) 
+            IReportRepository reportRepository,
+            IExchangeRateCacheRepository exchangeRateCacheRepository) 
         {
             _context = context;
             Accounts = accountRepository;
@@ -40,6 +42,7 @@ namespace WonderLog.Infrastructure
             Likes = likeRepository;
             Comments = commentRepository;   
             Reports = reportRepository;
+            ExchangeRateCache = exchangeRateCacheRepository;
         }
 
         public async Task CommitAsync()

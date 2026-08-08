@@ -20,8 +20,18 @@ namespace WonderLog.Application
     {
         public async Task<bool> Handle(CreateExpenseCommand request, CancellationToken cancellationToken)
         {
+            var trip = await unitOfWork.Trips.GetTripByIdAsync(request.TripId);
+
             var item = request.Adapt<Expenses>();
             item.Id = Guid.NewGuid();
+
+            if (trip?.Currency != null && request.Currency != null)
+            {
+                item.ExchangeRate = await unitOfWork.ExchangeRateCache.GetOrFetchRateAsync(
+                    request.Currency, trip.Currency, request.Date ?? DateTime.UtcNow);
+                item.AmountInTripCurrency = request.Amount * item.ExchangeRate;
+            }
+
             await unitOfWork.Expenses.CreateExpenseAsync(item);
             return true;
         }

@@ -17,9 +17,7 @@ namespace WonderLog.Application
 
         public CreateTripCommandValidator()
         {
-            RuleFor(x => x.AccountId)
-                .NotEmpty().WithMessage("AccountId je obavezan.");
-
+          
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Naslov je obavezan.")
                 .MaximumLength(150).WithMessage("Naslov može imati najviše 150 karaktera.");

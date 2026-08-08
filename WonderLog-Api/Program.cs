@@ -1,24 +1,24 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Reflection;
-using System.Runtime.Loader;
 using System.Text;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
 using WonderLog.Application.Services.Implementation;
-using WonderLog.Application.Services.Interfaces;
 using WonderLog.Domain;
 using WonderLog.Infrastructure;
 using WonderLog.Infrastructure.Settings;
 using WonderLog.Persistance;
 using FluentValidation;
+using WonderLog_Api.ExceptionHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+
+// Globalni exception handler
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 // CORS
 builder.Services.AddCors(options =>
@@ -42,7 +42,7 @@ var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSetting
 var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
 
 
- //repozitorijumi 
+//repozitorijumi 
 builder.Services.AddScoped(typeof(IRepositoryBase<>), typeof(RepositoryBase<>));
 builder.Services.AddSingleton<WonderLogDbContext>();
 
@@ -54,14 +54,17 @@ builder.Services.AddSingleton<IDailyEntryRepository, DailyEntryRepository>();
 builder.Services.AddSingleton<IExpensesRepository, ExpensesRepository>();
 builder.Services.AddSingleton<ILikeRepository, LikeRepository>();
 builder.Services.AddSingleton<ICommentRepository, CommentRepository>();
-builder.Services.AddHttpClient<IGeocodingService, NominatimGeocodingService>();
 builder.Services.AddSingleton<IReportRepository, ReportRepository>();
+
+builder.Services.AddHttpClient<IGeocodingService, NominatimGeocodingService>();
+builder.Services.AddHttpClient<IExchangeRateCacheRepository, ExchangeRateCacheRepository>();
 
 
 //servisi
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IMailService, MailService>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssemblies(
         typeof(WonderLog.Application.AssemblyReference).Assembly
@@ -113,6 +116,8 @@ builder.Services.AddMediatR(cfg =>
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {

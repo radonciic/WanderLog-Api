@@ -42,5 +42,8 @@ namespace WonderLog.Persistance
 
         public IMongoCollection<Like> Likes =>
         _database.GetCollection<Like>("Likes");
+
+        public IMongoCollection<ExchangeRateCache> ExchangeRateCache =>
+         _database.GetCollection<ExchangeRateCache>("ExchangeRateCache");
     }
 }

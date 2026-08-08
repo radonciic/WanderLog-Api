@@ -1,7 +1,7 @@
 ﻿using Mapster;
 using MediatR;
 using WonderLog.Application.Dto;
-using WonderLog.Application.Services.Interfaces;
+using WonderLog.Application.Services;
 using WonderLog.Domain;
 
 namespace WonderLog.Application

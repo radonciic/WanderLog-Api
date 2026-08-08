@@ -11,7 +11,8 @@ namespace WonderLog.Application.Trips.Command
 {
     public class UpdateTripCommand: IRequest<bool>
     {
-        public Guid Id { get; set; }    
+        public Guid Id { get; set; }  
+        public Guid AccountId { get; set; }
         public required string Title { get; set; }
         public string? Category { get; set; }
         public string? Currency { get; set; }

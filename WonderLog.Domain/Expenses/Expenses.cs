@@ -29,5 +29,7 @@ namespace WonderLog.Domain
         public DateTime? Date { get; set; }
         public string? Currency { get; set; }
         public string? Category { get; set; }
+        public decimal? AmountInTripCurrency { get; set; }
+        public decimal? ExchangeRate { get; set; }
     }
 }

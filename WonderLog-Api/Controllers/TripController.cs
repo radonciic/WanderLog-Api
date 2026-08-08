@@ -58,7 +58,7 @@ namespace WonderLog_Api.Controllers
 
         }
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(Guid id, [FromBody] TripDto trip)
+        public async Task<IActionResult> Put(Guid id, [FromBody] TripCreateOrUpdateDto trip)
         {
             var command = trip.Adapt<UpdateTripCommand>();
             command.Id = id;

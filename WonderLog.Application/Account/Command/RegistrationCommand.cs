@@ -2,7 +2,7 @@
 using MediatR;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
-using WonderLog.Application.Services.Interfaces;
+using WonderLog.Application.Services;
 using WonderLog.Domain;
 
 public class RegistrationCommand : IRequest<bool>

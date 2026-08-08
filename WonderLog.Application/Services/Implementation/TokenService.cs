@@ -13,7 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using WonderLog.Application.Dto;
 
-using WonderLog.Application.Services.Interfaces;
+using WonderLog.Application.Services;
 using WonderLog.Infrastructure.Settings;
 
 namespace WonderLog.Application.Services.Implementation

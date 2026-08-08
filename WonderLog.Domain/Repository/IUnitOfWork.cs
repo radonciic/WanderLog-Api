@@ -19,6 +19,7 @@ namespace WonderLog.Domain
         ILikeRepository Likes { get; }
         ICommentRepository Comments { get; }
         IReportRepository Reports { get; }
+        IExchangeRateCacheRepository ExchangeRateCache { get; }
 
 
         Task CommitAsync();

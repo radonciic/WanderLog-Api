@@ -14,6 +14,7 @@ namespace WonderLog.Application
         public decimal? TotalCost { get; set; }
         public bool IsPublic { get; set; } = false;
         public DateTime? Date { get; set; }
+        public List<string>? Tags { get; set; }
     }
         public class CreateDailyEntryCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CreateDailyEntryCommand, bool>
         {

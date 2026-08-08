@@ -24,5 +24,6 @@ namespace WonderLog.Domain
         public decimal? TotalCost { get; set; }
         public bool IsPublic { get; set; } = false;
         public DateTime? Date { get; set; }
+        public List<string>? Tags { get; set; }
     }
 }

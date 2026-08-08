@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using WonderLog.Application.Dto;
 
-namespace WonderLog.Application.Services.Interfaces
+namespace WonderLog.Application
 {
     public interface IMailService
     {
