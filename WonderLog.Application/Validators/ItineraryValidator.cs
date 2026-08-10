@@ -6,9 +6,7 @@ namespace WonderLog.Application
     {
         public CreateItineraryCommandValidator()
         {
-            RuleFor(x => x.DestinationId)
-                .NotEmpty().WithMessage("DestinationId je obavezan.");
-
+            
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Naslov je obavezan.")
                 .MaximumLength(150).WithMessage("Naslov može imati najviše 150 karaktera.");

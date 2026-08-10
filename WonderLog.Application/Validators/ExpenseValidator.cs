@@ -12,14 +12,13 @@ namespace WonderLog.Application
     {
         public CreateExpenseCommandValidator()
         {
-            RuleFor(x => x.TripId)
-                .NotEmpty().WithMessage("TripId je obavezan.");
-
+           
             RuleFor(x => x.Amount)
                 .NotNull().WithMessage("Iznos je obavezan.")
                 .GreaterThan(0).WithMessage("Iznos mora biti veći od nule.");
 
             RuleFor(x => x.Description)
+                .NotNull().WithMessage("Iznos je obavezan.")
                 .MaximumLength(300).WithMessage("Opis može imati najviše 300 karaktera.");
 
             RuleFor(x => x.Date)

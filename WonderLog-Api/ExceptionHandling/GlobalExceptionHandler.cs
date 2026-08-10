@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
-using WonderLog.Application;
-using FluentValidation;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WonderLog_Api.ExceptionHandling
 {
@@ -11,34 +11,45 @@ namespace WonderLog_Api.ExceptionHandling
             Exception exception,
             CancellationToken cancellationToken)
         {
-            var (statusCode, message) = exception switch
+            var (statusCode, title, detail) = exception switch
             {
                 ValidationException validationEx => (
                     StatusCodes.Status400BadRequest,
+                    "Greška u validaciji",
                     string.Join(" ", validationEx.Errors.Select(e => e.ErrorMessage))
                 ),
                 _ => (
                     StatusCodes.Status500InternalServerError,
-                    "Došlo je do neočekivane greške. Molimo pokušajte ponovo kasnije."
+                    "Došlo je do neočekivane greške",
+                    "Molimo pokušajte ponovo kasnije."
                 )
             };
 
             if (statusCode == StatusCodes.Status500InternalServerError)
                 logger.LogError(exception, "Neočekivana greška: {Message}", exception.Message);
             else
-                logger.LogWarning("Validacija nije uspela: {Message}", message);
+                logger.LogWarning("Validacija nije uspela: {Message}", detail);
 
-            httpContext.Response.StatusCode = statusCode;
-            httpContext.Response.ContentType = "application/json";
-
-            var response = new GeneralResponseDto
+            var problemDetails = new ProblemDetails
             {
-                IsSuccess = false,
-                Message = message,
-                Data = null
+                Status = statusCode,
+                Title = title,
+                Detail = detail,
+                Instance = httpContext.Request.Path,
+                Type = "https://tools.ietf.org/html/rfc7807"
             };
 
-            await httpContext.Response.WriteAsJsonAsync(response, cancellationToken);
+            if (exception is ValidationException validationException)
+            {
+                problemDetails.Extensions["errors"] = validationException.Errors
+                    .GroupBy(e => e.PropertyName)
+                    .ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage).ToArray());
+            }
+
+            httpContext.Response.StatusCode = statusCode;
+            httpContext.Response.ContentType = "application/problem+json";
+
+            await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
             return true;
         }

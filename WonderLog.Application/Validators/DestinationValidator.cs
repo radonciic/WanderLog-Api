@@ -12,9 +12,7 @@ namespace WonderLog.Application
     {
         public CreateDestinationCommandValidator()
         {
-            RuleFor(x => x.TripId)
-                .NotEmpty().WithMessage("TripId je obavezan.");
-
+            
             RuleFor(x => x.Order)
                 .GreaterThanOrEqualTo(0).WithMessage("Redoslijed ne može biti negativan.");
 
@@ -23,9 +21,11 @@ namespace WonderLog.Application
                 .MaximumLength(100).WithMessage("Naziv može imati najviše 100 karaktera.");
 
             RuleFor(x => x.Country)
+                 .NotEmpty().WithMessage("Naziv države je obavezan.")
                 .MaximumLength(100).WithMessage("Naziv države može imati najviše 100 karaktera.");
 
             RuleFor(x => x.City)
+                 .NotEmpty().WithMessage("Naziv grada je obavezan.")
                 .MaximumLength(100).WithMessage("Naziv grada može imati najviše 100 karaktera.");
 
             RuleFor(x => x.EndDate)
