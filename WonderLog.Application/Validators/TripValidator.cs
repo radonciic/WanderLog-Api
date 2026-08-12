@@ -20,7 +20,7 @@ namespace WonderLog.Application
           
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Naslov je obavezan.")
-                .MaximumLength(150).WithMessage("Naslov može imati najviše 150 karaktera.");
+                .MaximumLength(150).WithMessage("Naslov može imati najviše 100 karaktera.");
 
             RuleFor(x => x.Category)
                 .MaximumLength(50).WithMessage("Kategorija može imati najviše 50 karaktera.");

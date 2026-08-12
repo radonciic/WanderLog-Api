@@ -20,6 +20,8 @@ namespace WonderLog_Api.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Post([FromBody] DailyEntryCreateOrUpdateDto dailyEntry)
         {
             await mediator.Send(dailyEntry.Adapt<CreateDailyEntryCommand>());

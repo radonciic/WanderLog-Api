@@ -51,6 +51,8 @@ namespace WonderLog_Api.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Post([FromBody] ExpensesCreateOrUpdateDto expense)
         {
             await mediator.Send(expense.Adapt<CreateExpenseCommand>());

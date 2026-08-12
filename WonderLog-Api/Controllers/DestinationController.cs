@@ -22,6 +22,8 @@ namespace WonderLog_Api.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Post([FromBody] DestinationCreateOrUpdateDto destination)
         {
             await mediator.Send(destination.Adapt<CreateDestinationCommand>());
