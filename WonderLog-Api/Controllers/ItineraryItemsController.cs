@@ -13,7 +13,8 @@ namespace WonderLog_Api.Controllers
 {
 
     [ApiController]
-    [Route("api/[controller]")]
+    [Asp.Versioning.ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]")]
     public class ItineraryController : ControllerBase
     {
         IMediator mediator;

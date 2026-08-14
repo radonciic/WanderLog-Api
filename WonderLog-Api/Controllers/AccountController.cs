@@ -9,7 +9,8 @@ using WonderLog.Application.Dto;
 namespace WonderLog_Api.Controllers
 {
     [ApiController]
-    [Route("api/account")]
+    [Asp.Versioning.ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/account")]
     public class AccountController : ControllerBase
     {
         IMediator mediator;

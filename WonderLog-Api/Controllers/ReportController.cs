@@ -7,7 +7,8 @@ using WonderLog.Application;
 namespace WonderLog.Api.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Asp.Versioning.ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]")]
     public class ReportController(IMediator mediator) : ControllerBase
     {
         [HttpPost]

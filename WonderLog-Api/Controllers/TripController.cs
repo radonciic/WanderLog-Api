@@ -9,10 +9,12 @@ using WonderLog.Application.Trips.Query;
 using WonderLog.Domain;
 
 
+
 namespace WonderLog_Api.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Asp.Versioning.ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]")]
     public class TripController : ControllerBase
     {
         IMediator mediator;
