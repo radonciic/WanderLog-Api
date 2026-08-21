@@ -1,20 +1,23 @@
-using FluentValidation;
+﻿using FluentValidation;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using Serilog;
 using System.Reflection;
+using System.Reflection;
 using System.Text;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
+using WonderLog.Application.Services;
 using WonderLog.Application.Services.Implementation;
 using WonderLog.Domain;
 using WonderLog.Infrastructure;
 using WonderLog.Infrastructure.Settings;
 using WonderLog.Persistance;
 using WonderLog_Api.ExceptionHandling;
-using System.Reflection;
+using WonderLog_Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog();
@@ -84,6 +87,7 @@ builder.Services.AddSingleton<IReportRepository, ReportRepository>();
 
 builder.Services.AddHttpClient<IGeocodingService, NominatimGeocodingService>();
 builder.Services.AddHttpClient<IExchangeRateCacheRepository, ExchangeRateCacheRepository>();
+builder.Services.AddScoped<IPhotoProcessingService, PhotoProcessingService>();
 
 
 //servisi
@@ -152,15 +156,31 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.UseSerilogRequestLogging();
 
+app.UseRouting();
+app.UseDeviceClassifier();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+
 app.UseHttpsRedirection();
-app.UseCors("AllowBlazor"); // <-- pre UseAuthorization
+app.UseCors("AllowBlazor"); // pre UseAuthorization
 app.UseAuthorization();
+
+
+
+var uploadsPath = Path.Combine(app.Environment.ContentRootPath, "uploads");
+Directory.CreateDirectory(uploadsPath); // ne baca grešku ako folder već postoji
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
+
 app.MapControllers();
 app.Run();
 Log.CloseAndFlush();

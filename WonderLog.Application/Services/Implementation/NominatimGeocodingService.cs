@@ -51,6 +51,30 @@ namespace WonderLog.Application
             };
         }
 
+
+        public async Task<string?> GetPlaceNameAsync(double latitude, double longitude)
+        {
+            var lat = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var lon = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var requestUrl = $"https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json";
+
+            var request = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+            request.Headers.Add("User-Agent", "WonderLog-App");
+
+            var response = await _httpClient.SendAsync(request);
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            var result = await response.Content.ReadFromJsonAsync<NominatimReverseResult>();
+            return result?.DisplayName;
+        }
+
+        private class NominatimReverseResult
+        {
+            [JsonPropertyName("display_name")]
+            public string? DisplayName { get; set; }
+        }
+
         private class NominatimResult
         {
             [JsonPropertyName("lat")]

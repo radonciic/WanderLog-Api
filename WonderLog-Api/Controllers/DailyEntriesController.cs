@@ -1,8 +1,10 @@
 ﻿using Mapster;
 using MediatR;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
+using WonderLog.Application.Services;
 using WonderLog.Application.Trips.Command;
 using WonderLog.Domain;
 
@@ -14,10 +16,14 @@ namespace WonderLog_Api.Controllers
     public class DailyEntryController : ControllerBase
     {
         IMediator mediator;
+        private readonly IPhotoProcessingService photoProcessingService;
+        private readonly IWebHostEnvironment webHostEnvironment;
 
-        public DailyEntryController(IMediator mediator)
+        public DailyEntryController(IMediator mediator, IPhotoProcessingService photoProcessingService, IWebHostEnvironment webHostEnvironment)
         {
             this.mediator = mediator;
+            this.photoProcessingService = photoProcessingService;
+            this.webHostEnvironment = webHostEnvironment;
         }
 
         [HttpPost]
@@ -71,5 +77,21 @@ namespace WonderLog_Api.Controllers
             await mediator.Send(new DeleteDailyEntryCommand { Id = id });
             return NoContent();
         }
+        [HttpPost("{id}/photos")]
+        public async Task<IActionResult> UploadPhoto(Guid id, IFormFile file)
+        {
+            if (file is null || file.Length == 0)
+                return BadRequest("Fajl nije prosleđen.");
+
+            await using var stream = file.OpenReadStream();
+            var photo = await photoProcessingService.ProcessAndSaveAsync(stream, file.FileName);
+
+            var result = await mediator.Send(new AddDailyEntryPhotoCommand { DailyEntryId = id, Photo = photo });
+            if (!result)
+                return NotFound();
+
+            return Ok(photo);
+        }
+
     }
 }

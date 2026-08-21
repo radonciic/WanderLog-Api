@@ -9,7 +9,6 @@ using WonderLog.Application.Trips.Query;
 using WonderLog.Domain;
 
 
-
 namespace WonderLog_Api.Controllers
 {
     [ApiController]

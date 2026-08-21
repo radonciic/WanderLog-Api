@@ -1,34 +1,22 @@
 ﻿using FluentValidation;
 using WonderLog.Application.Trips.Command;
-using static WonderLog.Application.CreateTripCommandValidator;
 
 namespace WonderLog.Application
 {
     public class CreateTripCommandValidator : AbstractValidator<CreateTripCommand>
     {
-
-        public static class ValidationHelpers
-        {
-            public static bool BeAValidDecimal(string? value)
-            {
-                return decimal.TryParse(value, out _);
-            }
-        }
-
         public CreateTripCommandValidator()
         {
-          
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Naslov je obavezan.")
-                .MaximumLength(150).WithMessage("Naslov može imati najviše 100 karaktera.");
+                .Length(2, 100).WithMessage("Naslov mora imati između 2 i 100 karaktera.");
 
             RuleFor(x => x.Category)
+                .NotEmpty().WithMessage("Kategorija je obavezna.")
                 .MaximumLength(50).WithMessage("Kategorija može imati najviše 50 karaktera.");
 
-            RuleFor(x => x.Currency)
-                .MaximumLength(10).WithMessage("Valuta može imati najviše 10 karaktera.");
-
             RuleFor(x => x.Status)
+                .NotEmpty().WithMessage("Status je obavezan.")
                 .MaximumLength(30).WithMessage("Status može imati najviše 30 karaktera.");
 
             RuleFor(x => x.StartDate)
@@ -40,27 +28,32 @@ namespace WonderLog.Application
                 .WithMessage("Datum završetka mora biti isti ili nakon datuma početka.");
 
             RuleFor(x => x.PlannedBudget)
-                .Must(ValidationHelpers.BeAValidDecimal)
-                .When(x => !string.IsNullOrWhiteSpace(x.PlannedBudget))
-                .WithMessage("Planirani budžet mora biti validan broj.");
+                .GreaterThan(0m).WithMessage("Planirani budžet mora biti veći od 0.")
+                .When(x => x.PlannedBudget.HasValue);
+
+            RuleFor(x => x.Currency)
+                .NotEmpty().WithMessage("Valuta je obavezna kada je unet planirani budžet.")
+                .When(x => x.PlannedBudget.HasValue);
+
+            RuleFor(x => x.Currency)
+                .MaximumLength(10).WithMessage("Valuta može imati najviše 10 karaktera.");
         }
     }
+
     public class UpdateTripCommandValidator : AbstractValidator<UpdateTripCommand>
     {
         public UpdateTripCommandValidator()
         {
-
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Naslov je obavezan.")
-                .MaximumLength(150).WithMessage("Naslov može imati najviše 150 karaktera.");
+                .Length(2, 100).WithMessage("Naslov mora imati između 2 i 100 karaktera.");
 
             RuleFor(x => x.Category)
+                .NotEmpty().WithMessage("Kategorija je obavezna.")
                 .MaximumLength(50).WithMessage("Kategorija može imati najviše 50 karaktera.");
 
-            RuleFor(x => x.Currency)
-                .MaximumLength(10).WithMessage("Valuta može imati najviše 10 karaktera.");
-
             RuleFor(x => x.Status)
+                .NotEmpty().WithMessage("Status je obavezan.")
                 .MaximumLength(30).WithMessage("Status može imati najviše 30 karaktera.");
 
             RuleFor(x => x.StartDate)
@@ -72,9 +65,15 @@ namespace WonderLog.Application
                 .WithMessage("Datum završetka mora biti isti ili nakon datuma početka.");
 
             RuleFor(x => x.PlannedBudget)
-                .Must(ValidationHelpers.BeAValidDecimal)
-                .When(x => !string.IsNullOrWhiteSpace(x.PlannedBudget))
-                .WithMessage("Planirani budžet mora biti validan broj.");
-         }
+                .GreaterThan(0m).WithMessage("Planirani budžet mora biti veći od 0.")
+                .When(x => x.PlannedBudget.HasValue);
+
+            RuleFor(x => x.Currency)
+                .NotEmpty().WithMessage("Valuta je obavezna kada je unet planirani budžet.")
+                .When(x => x.PlannedBudget.HasValue);
+
+            RuleFor(x => x.Currency)
+                .MaximumLength(10).WithMessage("Valuta može imati najviše 10 karaktera.");
+        }
     }
 }

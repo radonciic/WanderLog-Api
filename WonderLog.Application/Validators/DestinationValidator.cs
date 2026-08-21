@@ -14,11 +14,11 @@ namespace WonderLog.Application
         {
             
             RuleFor(x => x.Order)
-                .GreaterThanOrEqualTo(0).WithMessage("Redoslijed ne može biti negativan.");
+                .GreaterThanOrEqualTo(1).WithMessage("Redoslijed ne može biti negativan.");
 
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("Naziv destinacije je obavezan.")
-                .MaximumLength(100).WithMessage("Naziv može imati najviše 100 karaktera.");
+                .Length(2,100).WithMessage("Naziv može imati najviše 100 karaktera.");
 
             RuleFor(x => x.Country)
                  .NotEmpty().WithMessage("Naziv države je obavezan.")

@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WonderLog.Application;
+using WonderLog_Api.Middleware;
 namespace WonderLog_Api.Controllers
 {
     [ApiController]
@@ -38,6 +39,7 @@ namespace WonderLog_Api.Controllers
             return Ok(await mediator.Send(new CommentByTripIdQuery { Id = tripId }));
         }
         [HttpPost]
+        [BlockUnknownBots]
         public async Task<IActionResult> Post([FromBody] CommentCreateOrUpdateDto comment)
         {
             await mediator.Send(comment.Adapt<CreateCommentCommand>());

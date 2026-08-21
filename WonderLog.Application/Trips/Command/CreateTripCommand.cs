@@ -15,7 +15,7 @@ namespace WonderLog.Application
         public required string Title { get; set; }
         public string? Category { get; set; }
         public string? Currency { get; set; }
-        public string? PlannedBudget { get; set; }  
+        public decimal? PlannedBudget { get; set; }  
         public string? Status { get; set; } 
         public bool IsPublic { get; set; }
         public DateTime StartDate { get; set; }

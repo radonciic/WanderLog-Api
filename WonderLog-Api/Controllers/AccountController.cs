@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using WonderLog.Application;
 
 using WonderLog.Application.Dto;
+using WonderLog_Api.Middleware;
 
 
 namespace WonderLog_Api.Controllers
@@ -53,6 +54,7 @@ namespace WonderLog_Api.Controllers
         }
 
         [HttpPost("auth")]
+        [BlockUnknownBots]
         public async Task<IActionResult> Login([FromBody] LoginQuery login, CancellationToken cancellationToken)
         {
             var res = await mediator.Send(login);
@@ -61,6 +63,7 @@ namespace WonderLog_Api.Controllers
         }
 
         [HttpPost("registration")]
+        [BlockUnknownBots]
         public async Task<IActionResult> Registration([FromBody] RegistrationDto dto)
         {
             var command = dto.Adapt<RegistrationCommand>();

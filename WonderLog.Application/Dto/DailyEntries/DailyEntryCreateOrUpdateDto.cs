@@ -46,5 +46,6 @@ namespace WonderLog.Application.Dto
         /// <summary>Lista tagova pridruženih unosu (npr. #hrana, #priroda).</summary>
         /// <example>["hrana", "plaza"]</example>
         public List<string>? Tags { get; set; }
+
     }
 }

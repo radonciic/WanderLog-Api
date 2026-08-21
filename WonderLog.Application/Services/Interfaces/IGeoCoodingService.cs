@@ -10,5 +10,6 @@ namespace WonderLog.Application
     public interface IGeocodingService
     {
         Task<GeoCoordinates?> GetCoordinatesAsync(string placeName);
+        Task<string?> GetPlaceNameAsync(double latitude, double longitude);
     }
 }

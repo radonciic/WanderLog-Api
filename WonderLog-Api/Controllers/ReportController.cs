@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WonderLog.Application;
+using WonderLog_Api.Middleware;
 
 namespace WonderLog.Api.Controllers
 {
@@ -12,6 +13,7 @@ namespace WonderLog.Api.Controllers
     public class ReportController(IMediator mediator) : ControllerBase
     {
         [HttpPost]
+        [BlockUnknownBots]
         public async Task<IActionResult> CreateReport([FromBody] ReportCreateOrUpdateDto dto)
         {
             var command = dto.Adapt<CreateReportCommand>();

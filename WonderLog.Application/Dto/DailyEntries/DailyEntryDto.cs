@@ -20,5 +20,7 @@ namespace WonderLog.Application.Dto
         public bool IsPublic { get; set; } = false;
         public DateTime? Date { get; set; }
         public List<string>? Tags { get; set; }
+
+        public List<DailyEntryPhotoDto>? Photos { get; set; }
     }
 }
