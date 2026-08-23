@@ -13,5 +13,7 @@ namespace WonderLog.Application
         public Guid? TripId { get; set; }
         public DateTime? CreatedAt { get; set; } = DateTime.Now;
         public string? CommentText { get; set; }
+        public string? AccountFirstName { get; set; }
+        public string? AccountLastName { get; set; }
     }
 }

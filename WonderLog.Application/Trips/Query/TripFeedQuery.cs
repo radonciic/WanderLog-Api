@@ -45,12 +45,25 @@ namespace WonderLog.Application.Trips.Query
             var comments = await unitOfWork.Comments.GetAllCommentsByTripIdsAsync(tripIds);
             var commentsByTrip = comments
                 .GroupBy(c => c.TripId)
-                .ToDictionary(g => g.Key, g => g.Select(c => c.Adapt<CommentDto>()).ToList());
+                .ToDictionary(g => g.Key, g => g.Select(c =>
+                {
+                    var cDto = c.Adapt<CommentDto>();
+                    if (accountMap.TryGetValue(c.AccountId, out var commentAcc))
+                    {
+                        cDto.AccountFirstName = commentAcc.FirstName;
+                        cDto.AccountLastName = commentAcc.LastName;
+                    }
+                    return cDto;
+                }).ToList());
 
             return trips.Select(t =>
             {
                 var dto = t.Adapt<TripFeedDto>();
-                dto.AccountEmail = accountMap.TryGetValue(t.AccountId, out var acc) ? acc.Email : null;
+                if (accountMap.TryGetValue(t.AccountId, out var acc))
+                {
+                    dto.AccountFirstName = acc.FirstName;
+                    dto.AccountLastName = acc.LastName;
+                }
                 dto.Destinations = destinationsByTrip.TryGetValue(t.Id, out var dests) ? dests : new();
                 dto.Likes = likesByTrip.TryGetValue(t.Id, out var lks) ? lks : new();
                 dto.Comments = commentsByTrip.TryGetValue(t.Id, out var cmts) ? cmts : new();

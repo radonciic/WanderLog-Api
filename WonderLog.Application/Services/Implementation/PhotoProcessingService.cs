@@ -34,7 +34,7 @@ namespace WonderLog.Application.Services
 
             return new DailyEntryPhoto
             {
-                Url = $"/uploads/photos/{uniqueFileName}",
+                Url = $"/api/v1/dailyentry/photos/{uniqueFileName}",
                 Latitude = latitude,
                 Longitude = longitude,
                 LocationName = locationName,

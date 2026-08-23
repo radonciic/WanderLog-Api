@@ -11,7 +11,8 @@ namespace WonderLog.Application.Dto.Trips
         public Guid Id { get; set; }
         public string? Title { get; set; }
         public Guid AccountId { get; set; }
-        public string? AccountEmail { get; set; }
+        public string? AccountFirstName { get; set; }
+        public string? AccountLastName { get; set; }
         public string? Currency { get; set; }
         public List<DestinationDto>? Destinations { get; set; }
         public List<LikeDto>? Likes { get; set; }
