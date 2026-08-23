@@ -2,14 +2,12 @@
 using MediatR;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
 using WonderLog.Application.Services;
 using WonderLog.Application.Trips.Command;
 using WonderLog.Domain;
-using SixLabors.ImageSharp.Processing;
+
 
 namespace WonderLog_Api.Controllers
 {
@@ -99,33 +97,34 @@ namespace WonderLog_Api.Controllers
         [HttpGet("photos/{fileName}")]
         public async Task<IActionResult> GetPhoto(string fileName)
         {
-            var filePath = Path.Combine(webHostEnvironment.ContentRootPath, "uploads", "photos", fileName);
-            if (!System.IO.File.Exists(filePath))
-                return NotFound();
+            return null;
+            //var filePath = Path.Combine(webHostEnvironment.ContentRootPath, "uploads", "photos", fileName);
+            //if (!System.IO.File.Exists(filePath))
+            //    return NotFound();
 
-            var deviceInfo = HttpContext.Items["DeviceInfo"] as WonderLog_Api.Middleware.DeviceInfo;
+            //var deviceInfo = HttpContext.Items["DeviceInfo"] as WonderLog_Api.Middleware.DeviceInfo;
 
-            int? targetWidth = deviceInfo?.DeviceType switch
-            {
-                WonderLog_Api.Middleware.DeviceType.Mobile => 480,
-                WonderLog_Api.Middleware.DeviceType.Tablet => 800,
-                _ => null
-            };
+            //int? targetWidth = deviceInfo?.DeviceType switch
+            //{
+            //    WonderLog_Api.Middleware.DeviceType.Mobile => 480,
+            //    WonderLog_Api.Middleware.DeviceType.Tablet => 800,
+            //    _ => null
+            //};
 
-            using var image = await SixLabors.ImageSharp.Image.LoadAsync(filePath);
+            //using var image = await SixLabors.ImageSharp.Image.LoadAsync(filePath);
 
-            if (targetWidth.HasValue && image.Width > targetWidth.Value)
-            {
-                var ratio = (double)targetWidth.Value / image.Width;
-                var targetHeight = (int)(image.Height * ratio);
-                image.Mutate(x => x.Resize(targetWidth.Value, targetHeight));
-            }
+            //if (targetWidth.HasValue && image.Width > targetWidth.Value)
+            //{
+            //    var ratio = (double)targetWidth.Value / image.Width;
+            //    var targetHeight = (int)(image.Height * ratio);
+            //    image.Mutate(x => x.Resize(targetWidth.Value, targetHeight));
+            //}
 
-            var outputStream = new MemoryStream();
-            await image.SaveAsJpegAsync(outputStream);
-            outputStream.Position = 0;
+            //var outputStream = new MemoryStream();
+            //await image.SaveAsJpegAsync(outputStream);
+            //outputStream.Position = 0;
 
-            return File(outputStream, "image/jpeg");
+            //return File(outputStream, "image/jpeg");
         }
 
         [HttpDelete("{id}/photos/{fileName}")]

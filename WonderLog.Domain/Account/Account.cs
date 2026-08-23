@@ -18,7 +18,7 @@ namespace WonderLog.Domain
         public string? Avatar { get; set; }
         public string? Status { get; set; }
         public string? Biography { get; set; }
-        public string Role { get; set; }
+        public string? Role { get; set; }
         public string Email { get; set; } = null!;
         public string PasswordHash { get; set; } = null!;
         public string? Phone { get; set; }    

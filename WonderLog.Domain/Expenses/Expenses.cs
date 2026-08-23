@@ -23,7 +23,7 @@ namespace WonderLog.Domain
         [BsonRepresentation(BsonType.String)]
         public Guid? DestinationId { get; set; }
 
-        public Trip Trip { get; set; }
+        public Trip? Trip { get; set; }
         public decimal? Amount { get; set; }
         public string? Description { get; set; }
         public DateTime? Date { get; set; }
