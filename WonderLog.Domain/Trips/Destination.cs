@@ -24,8 +24,8 @@ namespace WonderLog.Domain
         public double? Longitude {get; set; }
          
         [BsonRepresentation(BsonType.String)]
-        public Guid? TripId { get; set; } 
-        public Trip? Trip { get; set; } //navigaciona svojstva, da bi mogli da pristupimo informacijama o putovanju iz destinacije i obrnuto
+        public Guid TripId { get; set; } 
+        public Trip Trip { get; set; } //navigaciona svojstva, da bi mogli da pristupimo informacijama o putovanju iz destinacije i obrnuto
 
     }
 }

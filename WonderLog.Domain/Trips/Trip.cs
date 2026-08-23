@@ -24,7 +24,7 @@ namespace WonderLog.Domain
         public DateTime? EndDate { get; set; }
         [BsonRepresentation(BsonType.String)]
         public Guid AccountId { get; set; }
-        public Account? Account { get; set; } 
+        public Account Account { get; set; } 
         
 
     }
