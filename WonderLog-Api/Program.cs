@@ -57,7 +57,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins("https://localhost:7277")
               .AllowAnyHeader()
               .AllowAnyMethod();
-        policy.WithOrigins("https://wanderlog-app-production.up.railway.app/")
+        policy.WithOrigins("https://wanderlog-app-production.up.railway.app")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
