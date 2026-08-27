@@ -8,10 +8,12 @@ namespace WonderLog.Infrastructure
     public class DailyEntryRepository : RepositoryBase<DailyEntry>, IDailyEntryRepository
     {
         private readonly IMongoCollection<Trip> _tripCollection;
+        private readonly IMongoCollection<Expenses> _expensesCollection;
 
         public DailyEntryRepository(IOptions<MongoDbSettings> settings) : base(settings)
         {
             _tripCollection = _database.GetCollection<Trip>("Trip");
+            _expensesCollection = _database.GetCollection<Expenses>("Expenses");
         }
 
         public async Task CreateDailyEntryAsync(DailyEntry dailyEntry)
@@ -50,7 +52,7 @@ namespace WonderLog.Infrastructure
             var filter = Builders<DailyEntry>.Filter.In(d => d.TripId, tripIds);
             var entries = await _collection.Find(filter).ToListAsync();
 
-            // Ručno popuni Trip navigation property
+      
             foreach (var entry in entries)
             {
                 if (tripMap.TryGetValue(entry.TripId, out var trip))
@@ -76,6 +78,26 @@ namespace WonderLog.Infrastructure
         public async Task DeleteDailyEntryAsync(Guid id)
         {
             await DeleteAsync(id.ToString());
+        }
+
+        public async Task RecalculateTotalCostAsync(Guid dailyEntryId)
+        {
+            var expenses = await _database
+                .GetCollection<Expenses>("Expenses")
+                .Find(x => x.DailyEntryId == dailyEntryId)
+                .ToListAsync();
+
+            var totalCost = expenses
+                .Sum(x => x.AmountInTripCurrency ?? 0);
+
+            var dailyEntry = await GetDailyEntryByIdAsync(dailyEntryId);
+
+            if (dailyEntry != null)
+            {
+                dailyEntry.TotalCost = totalCost;
+
+                await UpdateDailyEntryAsync(dailyEntry);
+            }
         }
     }
 }

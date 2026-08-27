@@ -12,7 +12,7 @@ namespace WonderLog.Application
         public string? Text { get; set; }
         public string? Mood { get; set; }
         public string? Weather { get; set; }
-        public decimal TotalCost { get; set; }
+      //  public decimal TotalCost { get; set; }
         public bool IsPublic { get; set; } = false;
         public DateTime? Date { get; set; }
         public List<string>? Tags { get; set; }
