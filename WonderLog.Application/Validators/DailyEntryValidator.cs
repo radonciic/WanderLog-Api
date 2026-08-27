@@ -17,9 +17,9 @@ namespace WonderLog.Application
                 .NotEmpty().WithMessage("Tekst unosa je obavezan.")
                 .MaximumLength(5000).WithMessage("Tekst unosa može imati najviše 5000 karaktera.");
 
-            RuleFor(x => x.TotalCost)
-                .GreaterThan(0m)
-                .WithMessage("Ukupan trošak ne može biti negativan.");
+            //RuleFor(x => x.TotalCost)
+            //    .GreaterThan(0m)
+            //    .WithMessage("Ukupan trošak ne može biti negativan.");
 
             RuleFor(x => x.Date)
                 .NotEmpty().WithMessage("Datum unosa je obavezan.");
