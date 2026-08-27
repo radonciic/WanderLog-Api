@@ -17,9 +17,9 @@ namespace WonderLog.Application.Dto
         public string? Description { get; set; }
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
-        public int? DurationTime { get; set; } // da se razjasni
+        public int? DurationTime { get; set; }
         public decimal? EstimatedCost { get; set; }
-        public string? Location { get; set; } // dal 
+        public string? Location { get; set; } 
         public string? Notes { get; set; }
         public string? Url { get; set; }
         public string? ReservationNum { get; set; }
