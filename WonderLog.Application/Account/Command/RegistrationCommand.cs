@@ -35,21 +35,21 @@ public class RegistrationCommandHandler(IUnitOfWork unitOfWork, IMailService mai
         var item = command.Adapt<Account>();
         await unitOfWork.Accounts.CreateAccountAsync(item);
 
-        try
-        {
-            var sendMail = new MailDto
-            {
-                ToEmail = request.Email,
-                Subject = "Welcome to WonderLog",
-                Body = $"Hello {request.FirstName},\n\nThank you for registering!\n\nBest regards,\nThe WonderLog Team"
-            };
-            await mailService.SendEmailAsync(sendMail);
-        }
-        catch (Exception ex)
-        {
-            logger.LogWarning(ex, "Slanje welcome email-a nije uspelo za {Email}, ali je nalog uspešno kreiran.", request.Email);
-        }
-
+        //try
+        //{
+        //    var sendMail = new MailDto
+        //    {
+        //        ToEmail = request.Email,
+        //        Subject = "Welcome to WonderLog",
+        //        Body = $"Hello {request.FirstName},\n\nThank you for registering!\n\nBest regards,\nThe WonderLog Team"
+        //    };
+        //    await mailService.SendEmailAsync(sendMail);
+        //}
+        //catch (Exception ex)
+        //{
+        //    logger.LogWarning(ex, "Slanje welcome email-a nije uspelo za {Email}, ali je nalog uspešno kreiran.", request.Email);
+        //}
+        logger.LogWarning("vrati true");
         return true;
     }
 }
