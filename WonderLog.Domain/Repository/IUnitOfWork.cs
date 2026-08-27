@@ -21,7 +21,6 @@ namespace WonderLog.Domain
         IReportRepository Reports { get; }
         IExchangeRateCacheRepository ExchangeRateCache { get; }
 
-
         Task CommitAsync();
     }
 }

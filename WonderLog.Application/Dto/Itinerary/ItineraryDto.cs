@@ -22,6 +22,6 @@ namespace WonderLog.Application.Dto
         public string? Location { get; set; } // dal 
         public string? Notes { get; set; }
         public string? Url { get; set; }
-        public int? ReservationNum { get; set; }
+        public string? ReservationNum { get; set; }
     }
 }

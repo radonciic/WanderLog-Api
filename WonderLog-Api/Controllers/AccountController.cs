@@ -68,10 +68,8 @@ namespace WonderLog_Api.Controllers
         {
             var command = dto.Adapt<RegistrationCommand>();
             var result = await mediator.Send(command);
-
             if (!result)
-                return BadRequest("Korisnik sa ovim emailom vec postoji.");
-
+                return Problem(detail: "Korisnik sa ovim emailom već postoji.", statusCode: StatusCodes.Status400BadRequest);
             return Ok(new { IsSuccess = true });
         }
 

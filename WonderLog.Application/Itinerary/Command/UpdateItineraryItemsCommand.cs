@@ -24,7 +24,7 @@ namespace WonderLog.Application
         public string? Location { get; set; }
         public string? Notes { get; set; }
         public string? Url { get; set; }
-        public int? ReservationNum { get; set; }
+        public string? ReservationNum { get; set; }
     }
 
     public class UpdateItineraryItemsCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<UpdateItineraryItemsCommand, bool>

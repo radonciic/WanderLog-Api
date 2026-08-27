@@ -1,9 +1,11 @@
 ﻿using Mapster;
 using MediatR;
+using Microsoft.Extensions.Logging;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
 using WonderLog.Application.Services;
 using WonderLog.Domain;
+
 
 public class RegistrationCommand : IRequest<bool>
 {
@@ -14,16 +16,13 @@ public class RegistrationCommand : IRequest<bool>
     public string ConfirmPassword { get; set; }
 }
 
-public class RegistrationCommandHandler(IUnitOfWork unitOfWork, IMailService mailService): IRequestHandler<RegistrationCommand, bool>
+public class RegistrationCommandHandler(IUnitOfWork unitOfWork, IMailService mailService, ILogger<RegistrationCommandHandler> logger) : IRequestHandler<RegistrationCommand, bool>
 {
     public async Task<bool> Handle(RegistrationCommand request, CancellationToken cancellationToken)
     {
-        // Proveri da li user vec postoji
         var existing = await unitOfWork.Accounts.GetAccountByEmailAsync(request.Email);
         if (existing != null)
             return false;
-
-       
 
         var command = new CreateAccountCommand
         {
@@ -31,19 +30,25 @@ public class RegistrationCommandHandler(IUnitOfWork unitOfWork, IMailService mai
             LastName = request.LastName,
             Email = request.Email,
             PasswordHash = request.Password,
-            Role = "User" // default role
+            Role = "User"
         };
-
         var item = command.Adapt<Account>();
         await unitOfWork.Accounts.CreateAccountAsync(item);
 
-        var sendMail = new MailDto
+        try
         {
-            ToEmail = request.Email,
-            Subject = "Welcome to WonderLog",
-            Body = $"Hello {request.FirstName},\n\nThank you for registering!\n\nBest regards,\nThe WonderLog Team"
-        };
-        await mailService.SendEmailAsync(sendMail);
+            var sendMail = new MailDto
+            {
+                ToEmail = request.Email,
+                Subject = "Welcome to WonderLog",
+                Body = $"Hello {request.FirstName},\n\nThank you for registering!\n\nBest regards,\nThe WonderLog Team"
+            };
+            await mailService.SendEmailAsync(sendMail);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Slanje welcome email-a nije uspelo za {Email}, ali je nalog uspešno kreiran.", request.Email);
+        }
 
         return true;
     }

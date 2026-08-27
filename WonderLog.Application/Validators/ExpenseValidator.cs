@@ -17,9 +17,8 @@ namespace WonderLog.Application
                 .NotNull().WithMessage("Iznos je obavezan.")
                 .GreaterThan(0).WithMessage("Iznos mora biti veći od nule.");
 
-            RuleFor(x => x.Description)
-                .NotNull().WithMessage("Iznos je obavezan.")
-                .MaximumLength(300).WithMessage("Opis može imati najviše 300 karaktera.");
+            RuleFor(x => x.Description)             
+                .MaximumLength(300).WithMessage("Opis može imati najviše 200 karaktera.");
 
             RuleFor(x => x.Date)
                 .NotEmpty().WithMessage("Datum je obavezan.");

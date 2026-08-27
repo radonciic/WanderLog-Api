@@ -58,7 +58,7 @@ namespace WonderLog.Application.Dto
         public string? Url { get; set; }
 
         /// <summary>Broj rezervacije, ako postoji.</summary>
-        /// <example>123456</example>
-        public int? ReservationNum { get; set; }
+        /// <example>BK-2026-88421</example>
+        public string? ReservationNum { get; set; }
     }
 }

@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
+using SharpCompress.Common;
 using WonderLog.Application;
 using WonderLog.Application.Dto;
 using WonderLog.Application.Services;
@@ -78,6 +79,7 @@ namespace WonderLog_Api.Controllers
             await mediator.Send(new DeleteDailyEntryCommand { Id = id });
             return NoContent();
         }
+
         [HttpPost("{id}/photos")]
         public async Task<IActionResult> UploadPhoto(Guid id, IFormFile file)
         {
@@ -97,34 +99,25 @@ namespace WonderLog_Api.Controllers
         [HttpGet("photos/{fileName}")]
         public async Task<IActionResult> GetPhoto(string fileName)
         {
-            return null;
-            //var filePath = Path.Combine(webHostEnvironment.ContentRootPath, "uploads", "photos", fileName);
-            //if (!System.IO.File.Exists(filePath))
-            //    return NotFound();
 
-            //var deviceInfo = HttpContext.Items["DeviceInfo"] as WonderLog_Api.Middleware.DeviceInfo;
+            // Construct the file path
+            var filePath = Path.Combine(webHostEnvironment.ContentRootPath, "uploads", "photos", fileName);
 
-            //int? targetWidth = deviceInfo?.DeviceType switch
-            //{
-            //    WonderLog_Api.Middleware.DeviceType.Mobile => 480,
-            //    WonderLog_Api.Middleware.DeviceType.Tablet => 800,
-            //    _ => null
-            //};
+            // Check if the file exists
+            if (!System.IO.File.Exists(filePath))
+                return NotFound("Photo not found.");
 
-            //using var image = await SixLabors.ImageSharp.Image.LoadAsync(filePath);
+            // Determine the content type based on the file extension
+            var fileExtension = Path.GetExtension(fileName).ToLowerInvariant();
+            string contentType = fileExtension switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                _ => "application/octet-stream" // Default content type for unsupported formats
+            };
 
-            //if (targetWidth.HasValue && image.Width > targetWidth.Value)
-            //{
-            //    var ratio = (double)targetWidth.Value / image.Width;
-            //    var targetHeight = (int)(image.Height * ratio);
-            //    image.Mutate(x => x.Resize(targetWidth.Value, targetHeight));
-            //}
-
-            //var outputStream = new MemoryStream();
-            //await image.SaveAsJpegAsync(outputStream);
-            //outputStream.Position = 0;
-
-            //return File(outputStream, "image/jpeg");
+            // Return the file as a response
+            return PhysicalFile(filePath, contentType);
         }
 
         [HttpDelete("{id}/photos/{fileName}")]

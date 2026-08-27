@@ -20,7 +20,7 @@ namespace WonderLog.Application.Dto
         public List<DestinationDto>? Destinations { get; set; }
         //   public string? CoverPhotoUrl { get; set; }
         public DateTime? StartDate { get; set; }
-        public DateTime? EndDate { get; set; }
+        public DateTime? EndDate { get; set; }  
       //  public DateTime? CreatedAt { get; set; }
       //  public DateTime? UpdatedAt { get; set; }
      

@@ -9,7 +9,7 @@ namespace WonderLog.Application
             
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Naslov je obavezan.")
-                .MaximumLength(150).WithMessage("Naslov može imati najviše 150 karaktera.");
+                .MaximumLength(100).WithMessage("Naslov može imati najviše 100 karaktera.");
 
             RuleFor(x => x.Type)
                 .MaximumLength(50).WithMessage("Kategorija može imati najviše 50 karaktera.");
@@ -23,7 +23,7 @@ namespace WonderLog.Application
 
             RuleFor(x => x.EndDate)
                 .NotEmpty().WithMessage("Datum završetka je obavezan.")
-                .GreaterThanOrEqualTo(x => x.StartDate)
+                .GreaterThan(x => x.StartDate)
                 .WithMessage("Datum završetka mora biti isti ili nakon datuma početka.");
 
             RuleFor(x => x.DurationTime)
@@ -42,10 +42,9 @@ namespace WonderLog.Application
             RuleFor(x => x.Notes)
                 .MaximumLength(500).WithMessage("Napomene mogu imati najviše 500 karaktera.");
 
-            RuleFor(x => x.ReservationNum)
-                .GreaterThan(0)
-                .When(x => x.ReservationNum.HasValue)
-                .WithMessage("Broj rezervacije mora biti veći od nule.");
+            RuleFor(x => x.ReservationNum)    
+                .MaximumLength(50).WithMessage("Rezervacioni broj može imati najviše 50 karaktera.");
+
         }
     }
 
@@ -92,9 +91,7 @@ namespace WonderLog.Application
                 .MaximumLength(500).WithMessage("Napomene mogu imati najviše 500 karaktera.");
 
             RuleFor(x => x.ReservationNum)
-                .GreaterThan(0)
-                .When(x => x.ReservationNum.HasValue)
-                .WithMessage("Broj rezervacije mora biti veći od nule.");
+               .MaximumLength(50).WithMessage("Rezervacioni broj može imati najviše 50 karaktera.");
         }
     }
 }

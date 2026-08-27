@@ -11,8 +11,8 @@ namespace WonderLog.Application
         public required string Name { get; set; }
         public string? Country { get; set; }
         public string? City { get; set; }
-        public DateTime? StartDate { get; set; }
-        public DateTime? EndDate { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
     }
 
     public class CreateDestinationCommandHandler(IUnitOfWork unitOfWork, IGeocodingService geocodingService)

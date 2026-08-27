@@ -12,6 +12,7 @@ namespace WonderLog.Infrastructure
 {
     public class AccountRepository : RepositoryBase<Account>, IAccountRepository
     {
+
         public AccountRepository(IOptions<MongoDbSettings> settings) : base(settings)
         {
         }

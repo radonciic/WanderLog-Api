@@ -9,16 +9,18 @@ namespace WonderLog.Application.Dto
 {
     public class ChangePasswordDto
     {
-        [Required(ErrorMessage = "Passwort wird benötigt.")]
+        [Required(ErrorMessage = "Lozinka je obavezna.")]
         public string? OldPassword { get; set; }
-        [Required(ErrorMessage = "Passwort wird benötigt.")]
-        [RegularExpression(@"^((?=.*[a-z])(?=.*[A-Z])(?=.*\d)).+$", ErrorMessage = "Die Länge des Passworts ist durch minimal 8 und maximal 16 Zeichen begrenzt und muss mindestens einen Großbuchstaben, einen Kleinbuchstaben und eine Ziffer oder ein Sonderzeichen beinhalten.")]
-        [StringLength(16, MinimumLength = 7, ErrorMessage = "minimal 8")]
+
+        [Required(ErrorMessage = "Lozinka je obavezna.")]
+        [RegularExpression(@"^((?=.*[a-z])(?=.*[A-Z])(?=.*\d)).+$",
+            ErrorMessage = "Lozinka mora imati najmanje 8 i najviše 16 znakova i mora sadržati najmanje jedno veliko slovo, jedno malo slovo i jednu cifru ili specijalni znak.")]
+        [StringLength(16, MinimumLength = 7, ErrorMessage = "Minimum 8 znakova.")]
         [DataType(DataType.Password)]
         public string? NewPassword { get; set; }
 
-        [Required(ErrorMessage = "Passwort muss bestätigt werden.")]
-        [Compare(nameof(NewPassword), ErrorMessage = "Die Passwörter müssen übereinstimmen.")]
+        [Required(ErrorMessage = "Lozinka mora biti potvrđena.")]
+        [Compare(nameof(NewPassword), ErrorMessage = "Lozinke moraju biti iste.")]
         public string? ConfirmPassword { get; set; }
 
         public string? Email { get; set; }

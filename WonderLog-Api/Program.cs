@@ -168,12 +168,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-
 app.UseHttpsRedirection();
 app.UseCors("AllowBlazor"); // pre UseAuthorization
 app.UseAuthorization();
-
-
 
 var uploadsPath = Path.Combine(app.Environment.ContentRootPath, "uploads");
 Directory.CreateDirectory(uploadsPath); // ne baca grešku ako folder već postoji

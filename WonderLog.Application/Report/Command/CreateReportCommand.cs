@@ -1,30 +1,55 @@
-﻿using MediatR;
+﻿using Mapster;
+using MediatR;
 using WonderLog.Domain;
 
 namespace WonderLog.Application
 {
     public class CreateReportCommand : IRequest<bool>
     {
-        public required ReportedContentType ContentType { get; set; }
-        public required Guid ContentId { get; set; }
-        public required Guid ReportedByAccountId { get; set; }
+        public ReportedContentType ContentType { get; set; }
+        public Guid ContentId { get; set; }
+        public Guid ReportedByAccountId { get; set; }
         public string? Reason { get; set; }
     }
 
-    public class CreateReportCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CreateReportCommand, bool>
+    public class CreateReportCommandHandler(IUnitOfWork unitOfWork)
+    : IRequestHandler<CreateReportCommand, bool>
     {
-        public async Task<bool> Handle(CreateReportCommand request, CancellationToken cancellationToken)
+        public async Task<bool> Handle(
+            CreateReportCommand request,
+            CancellationToken cancellationToken)
         {
-            var report = new Report
+            if (request.ContentType == ReportedContentType.Comment)
             {
-                ContentType = request.ContentType,
-                ContentId = request.ContentId,
-                ReportedByAccountId = request.ReportedByAccountId,
-                Reason = request.Reason,
-                Status = ReportStatus.Pending
-            };
+                var comment = await unitOfWork.Comments
+                    .GetCommentByIdAsync(request.ContentId);
 
-            await unitOfWork.Reports.CreateReportAsync(report);
+                if (comment == null)
+                    throw new Exception("Komentar ne postoji.");
+
+                if (comment.AccountId == request.ReportedByAccountId)
+                    throw new UnauthorizedAccessException(
+                        "Ne možete prijaviti sopstveni komentar.");
+            }
+
+            if (request.ContentType == ReportedContentType.Trip)
+            {
+                var trip = await unitOfWork.Trips
+                    .GetTripByIdAsync(request.ContentId);
+
+                if (trip == null)
+                    throw new Exception("Objava ne postoji.");
+
+                if (trip.AccountId == request.ReportedByAccountId)
+                    throw new UnauthorizedAccessException(
+                        "Ne možete prijaviti sopstvenu objavu.");
+            }
+
+
+
+            var item = request.Adapt<Report>();
+            await unitOfWork.Reports.CreateReportAsync(item);
+
             return true;
         }
     }
