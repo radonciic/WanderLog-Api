@@ -12,21 +12,7 @@ namespace WonderLog.Application
     {
         public async Task<bool> Handle(DeleteExpenseCommand request, CancellationToken cancellationToken)
         {
-            var expense = await unitOfWork.Expenses
-            .GetExpenseByIdAsync(request.Id);
-
-            if (expense == null)
-                return false;
-
-            await unitOfWork.Expenses
-                .DeleteExpenseAsync(request.Id);
-
-            if (expense.DailyEntryId.HasValue)
-            {
-                await unitOfWork.DailyEntries
-                    .RecalculateTotalCostAsync(expense.DailyEntryId.Value);
-            }
-
+            await unitOfWork.Expenses.DeleteExpenseAsync(request.Id);
             return true;
         }
     }

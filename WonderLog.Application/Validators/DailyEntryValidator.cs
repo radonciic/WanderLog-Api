@@ -19,7 +19,7 @@ namespace WonderLog.Application
 
             //RuleFor(x => x.TotalCost)
             //    .GreaterThan(0m)
-            //    .WithMessage("Ukupan trošak ne može biti negativan.");
+            //    .WithMessage("Planirani trošak ne može biti negativan.");
 
             RuleFor(x => x.Date)
                 .NotEmpty().WithMessage("Datum unosa je obavezan.");

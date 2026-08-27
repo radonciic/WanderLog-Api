@@ -11,8 +11,7 @@ namespace WonderLog.Domain
         Task<List<DailyEntry>> GetAllDailyEntriesAsync();
         Task<List<DailyEntry>> GetDailyEntriesByTripId(Guid tripId);
         Task<List<DailyEntry>> GetAllDailyEntriesByAccountIdAsync(Guid id);
-        Task<DailyEntry> GetDailyEntryByIdAsync(Guid id);
-        Task RecalculateTotalCostAsync(Guid dailyEntryId);
+        Task<DailyEntry> GetDailyEntryByIdAsync(Guid id);       
         Task CreateDailyEntryAsync(DailyEntry dailyEntry);
         Task UpdateDailyEntryAsync(DailyEntry dailyEntry);
         Task DeleteDailyEntryAsync(Guid id);

@@ -82,7 +82,7 @@ namespace WonderLog.Application
             RuleFor(x => x.EstimatedCost)
                 .GreaterThanOrEqualTo(0)
                 .When(x => x.EstimatedCost.HasValue)
-                .WithMessage("Procijenjeni trošak ne može biti negativan.");
+                .WithMessage("Procenjeni trošak ne može biti negativan.");
 
             RuleFor(x => x.Url)
                 .MaximumLength(500).WithMessage("URL može imati najviše 500 karaktera.");

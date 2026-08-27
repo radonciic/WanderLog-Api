@@ -8,12 +8,10 @@ namespace WonderLog.Infrastructure
     public class DailyEntryRepository : RepositoryBase<DailyEntry>, IDailyEntryRepository
     {
         private readonly IMongoCollection<Trip> _tripCollection;
-        private readonly IMongoCollection<Expenses> _expensesCollection;
-
+       
         public DailyEntryRepository(IOptions<MongoDbSettings> settings) : base(settings)
         {
-            _tripCollection = _database.GetCollection<Trip>("Trip");
-            _expensesCollection = _database.GetCollection<Expenses>("Expenses");
+            _tripCollection = _database.GetCollection<Trip>("Trip");       
         }
 
         public async Task CreateDailyEntryAsync(DailyEntry dailyEntry)
@@ -79,25 +77,6 @@ namespace WonderLog.Infrastructure
         {
             await DeleteAsync(id.ToString());
         }
-
-        public async Task RecalculateTotalCostAsync(Guid dailyEntryId)
-        {
-            var expenses = await _database
-                .GetCollection<Expenses>("Expenses")
-                .Find(x => x.DailyEntryId == dailyEntryId)
-                .ToListAsync();
-
-            var totalCost = expenses
-                .Sum(x => x.AmountInTripCurrency ?? 0);
-
-            var dailyEntry = await GetDailyEntryByIdAsync(dailyEntryId);
-
-            if (dailyEntry != null)
-            {
-                dailyEntry.TotalCost = totalCost;
-
-                await UpdateDailyEntryAsync(dailyEntry);
-            }
-        }
+      
     }
 }
