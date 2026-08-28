@@ -67,8 +67,6 @@ builder.Services.Configure<MongoDbSettings>(
     builder.Configuration.GetSection(nameof(MongoDbSettings)));
 builder.Services.Configure<JwtSettings>(
     builder.Configuration.GetSection(nameof(JwtSettings)));
-builder.Services.Configure<MailSettings>(
-    builder.Configuration.GetSection(nameof(MailSettings)));
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
     ?? throw new InvalidOperationException("JwtSettings nije konfigurisan.");
 var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
