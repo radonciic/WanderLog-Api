@@ -6,12 +6,8 @@ namespace WonderLog.Application
 {
     public class CreateDestinationCommandValidator : AbstractValidator<CreateDestinationCommand>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
         public CreateDestinationCommandValidator(IUnitOfWork unitOfWork)
         {
-            _unitOfWork = unitOfWork;
-
             RuleFor(x => x.TripId)
                 .NotEmpty().WithMessage("TripId je obavezan.");
 
@@ -37,38 +33,12 @@ namespace WonderLog.Application
                 .Cascade(CascadeMode.Stop)
                 .NotEmpty().WithMessage("Datum završetka je obavezan.")
                 .GreaterThan(x => x.StartDate).WithMessage("Datum završetka mora biti nakon datuma početka.");
-
-            // provera da li destinacija upada u opseg putovanja
-            RuleFor(x => x)
-                .CustomAsync(async (command, context, cancellationToken) =>
-                {
-                    var trip = await _unitOfWork.Trips.GetTripByIdAsync(command.TripId);
-
-                    if (trip is null)
-                    {
-                        context.AddFailure(nameof(command.TripId), "Putovanje sa datim TripId ne postoji.");
-                        return;
-                    }
-
-                    if (command.StartDate.Date < trip.StartDate.Date || command.StartDate.Date > trip.EndDate.Date)
-                    {
-                        context.AddFailure(nameof(command.StartDate),
-                            $"Datum početka destinacije mora biti između {trip.StartDate:dd.MM.yyyy} i {trip.EndDate:dd.MM.yyyy}.");
-                    }
-
-                    if (command.EndDate.Date < trip.StartDate.Date || command.EndDate.Date > trip.EndDate.Date)
-                    {
-                        context.AddFailure(nameof(command.EndDate),
-                            $"Datum završetka destinacije mora biti između {trip.StartDate:dd.MM.yyyy} i {trip.EndDate:dd.MM.yyyy}.");
-                    }
-                });
         }
 
     }
+
     public class UpdateDestinationCommandValidator : AbstractValidator<UpdateDestinationCommand>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
         public UpdateDestinationCommandValidator()
         {
             RuleFor(x => x.Id)
@@ -98,32 +68,7 @@ namespace WonderLog.Application
                 .GreaterThanOrEqualTo(x => x.StartDate)
                 .When(x => x.StartDate.HasValue && x.EndDate.HasValue)
                 .WithMessage("Datum završetka mora biti isti ili nakon datuma početka.");
-
-            RuleFor(x => x)
-                .CustomAsync(async (command, context, cancellationToken) =>
-                    {
-                        var trip = await _unitOfWork.Trips.GetTripByIdAsync(command.TripId);
-
-                        if (trip is null)
-                        {
-                            context.AddFailure(nameof(command.TripId), "Putovanje sa datim TripId ne postoji.");
-                            return;
-                        }
-
-                        if (command.StartDate.HasValue &&
-                            (command.StartDate.Value.Date < trip.StartDate.Date || command.StartDate.Value.Date > trip.EndDate.Date))
-                        {
-                            context.AddFailure(nameof(command.StartDate),
-                                $"Datum početka destinacije mora biti između {trip.StartDate:dd.MM.yyyy} i {trip.EndDate:dd.MM.yyyy}.");
-                        }
-
-                        if (command.EndDate.HasValue &&
-                            (command.EndDate.Value.Date < trip.StartDate.Date || command.EndDate.Value.Date > trip.EndDate.Date))
-                        {
-                            context.AddFailure(nameof(command.EndDate),
-                                $"Datum završetka destinacije mora biti između {trip.StartDate:dd.MM.yyyy} i {trip.EndDate:dd.MM.yyyy}.");
-                        }
-                    });
+        
         }
     }
 }
