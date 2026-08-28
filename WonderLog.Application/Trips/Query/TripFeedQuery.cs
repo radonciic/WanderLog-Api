@@ -43,14 +43,13 @@ namespace WonderLog.Application.Trips.Query
                 }).OrderBy(d => d.Order).ToList());
 
             var dailyEntries = await unitOfWork.DailyEntries.GetDailyEntriesByTripIdsAsync(tripIds);
-            var random = new Random();
-            var coverPhotoByTrip = dailyEntries
+            var coverPhotosByTrip = dailyEntries
                 .GroupBy(d => d.TripId)
                 .ToDictionary(g => g.Key, g =>
-                {
-                    var allPhotos = g.SelectMany(d => d.Photos ?? new List<DailyEntryPhoto>()).ToList();
-                    return allPhotos.Any() ? allPhotos[random.Next(allPhotos.Count)].Url : null;
-                });
+                    g.SelectMany(d => d.Photos ?? new List<DailyEntryPhoto>())
+                     .Select(p => p.Url)
+                     .Take(3)
+                     .ToList());
 
             var likes = await unitOfWork.Likes.GetAllLikesByTripIdsAsync(tripIds);
             var likesByTrip = likes
@@ -82,7 +81,7 @@ namespace WonderLog.Application.Trips.Query
                 dto.Destinations = destinationsByTrip.TryGetValue(t.Id, out var dests) ? dests : new();
                 dto.Likes = likesByTrip.TryGetValue(t.Id, out var lks) ? lks : new();
                 dto.Comments = commentsByTrip.TryGetValue(t.Id, out var cmts) ? cmts : new();
-                dto.CoverPhotoUrl = coverPhotoByTrip.TryGetValue(t.Id, out var url) ? url : null;
+                dto.CoverPhotoUrls = coverPhotosByTrip.TryGetValue(t.Id, out var urls) ? urls : new();
                 return dto;
             }).ToList();
         }
