@@ -13,7 +13,6 @@ namespace WonderLog.Domain
         [BsonId]
         [BsonRepresentation(BsonType.String)]
         public Guid Id { get; set; }
-
         [BsonRepresentation(BsonType.String)]
         public Guid TripId { get; set; }
         public Trip Trip { get; set; }
