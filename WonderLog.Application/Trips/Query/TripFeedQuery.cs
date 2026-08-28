@@ -19,15 +19,20 @@ namespace WonderLog.Application.Trips.Query
         {
             var trips = await unitOfWork.Trips.GetAllTripsAsync();
             var tripIds = trips.Select(t => t.Id).ToList();
+
             var accountIds = trips.Select(t => t.AccountId).Distinct().ToList();
             var accounts = await unitOfWork.Accounts.GetAccountsByIdsAsync(accountIds);
             var accountMap = accounts.ToDictionary(a => a.Id);
+
             var destinations = await unitOfWork.Destinations.GetDestinationsByTripIdsAsync(tripIds);
             var destinationIds = destinations.Select(d => d.Id).ToList();
+
+
             var itineraryItems = await unitOfWork.ItineraryItems.GetItineraryItemsByDestinationIdsAsync(destinationIds);
             var itineraryByDestination = itineraryItems
                 .GroupBy(i => i.DestinationId)
                 .ToDictionary(g => g.Key, g => g.Select(i => i.Adapt<ItineraryDto>()).ToList());
+          
             var destinationsByTrip = destinations
                 .GroupBy(d => d.TripId)
                 .ToDictionary(g => g.Key, g => g.Select(d =>
@@ -36,6 +41,16 @@ namespace WonderLog.Application.Trips.Query
                     dDto.ItineraryItems = itineraryByDestination.TryGetValue(d.Id, out var items) ? items : new();
                     return dDto;
                 }).OrderBy(d => d.Order).ToList());
+
+            var dailyEntries = await unitOfWork.DailyEntries.GetDailyEntriesByTripIdsAsync(tripIds);
+            var random = new Random();
+            var coverPhotoByTrip = dailyEntries
+                .GroupBy(d => d.TripId)
+                .ToDictionary(g => g.Key, g =>
+                {
+                    var allPhotos = g.SelectMany(d => d.Photos ?? new List<DailyEntryPhoto>()).ToList();
+                    return allPhotos.Any() ? allPhotos[random.Next(allPhotos.Count)].Url : null;
+                });
 
             var likes = await unitOfWork.Likes.GetAllLikesByTripIdsAsync(tripIds);
             var likesByTrip = likes
@@ -67,6 +82,7 @@ namespace WonderLog.Application.Trips.Query
                 dto.Destinations = destinationsByTrip.TryGetValue(t.Id, out var dests) ? dests : new();
                 dto.Likes = likesByTrip.TryGetValue(t.Id, out var lks) ? lks : new();
                 dto.Comments = commentsByTrip.TryGetValue(t.Id, out var cmts) ? cmts : new();
+                dto.CoverPhotoUrl = coverPhotoByTrip.TryGetValue(t.Id, out var url) ? url : null;
                 return dto;
             }).ToList();
         }

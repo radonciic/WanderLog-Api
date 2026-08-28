@@ -77,6 +77,14 @@ namespace WonderLog.Infrastructure
         {
             await DeleteAsync(id.ToString());
         }
-      
+
+        public async Task<List<DailyEntry>> GetDailyEntriesByTripIdsAsync(List<Guid> tripIds)
+        {
+            if (!tripIds.Any())
+                return new List<DailyEntry>();
+
+            var filter = Builders<DailyEntry>.Filter.In(d => d.TripId, tripIds);
+            return await _collection.Find(filter).ToListAsync();
+        }
     }
 }

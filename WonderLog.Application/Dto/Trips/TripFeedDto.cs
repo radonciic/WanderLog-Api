@@ -17,5 +17,6 @@ namespace WonderLog.Application.Dto.Trips
         public List<DestinationDto>? Destinations { get; set; }
         public List<LikeDto>? Likes { get; set; }
         public List<CommentDto>? Comments { get; set; }
+        public string? CoverPhotoUrl { get; set; }
     }
 }
